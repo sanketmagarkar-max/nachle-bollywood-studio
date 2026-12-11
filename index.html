@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nach Le Bollywood Studio</title>
+<meta name="claude:search" content="A clean website for a Bollywood dance studio. Visitors see the studio's circle logo and tagline, browse five offerings, read the founder's story, pick a class and pay online through a short checkout form. Champagne, burgundy and gold, with simple sections and photos.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap">
+<style>
+/* VOICE clean, warm, welcoming studio site
+   IDEA the Garba circle from the brand: everyone has a place
+   PICTURE Swapnaja's portrait beside the circle logo and tagline
+   COLOUR champagne ground, burgundy ink and bands, antique gold accents, magenta for "you"
+   TYPE Playfair Display headlines + Lato body (brand fonts)
+   LAYOUT simple hero, offerings row, about, classes, contact; stacks on a phone */
+:root{color-scheme:light;--ch:#F7F0E6;--bu:#741F32;--k:#252225;--g:#C6A15B;--m:#A51D5D;--mute:#62585b;--line:#e6d9c6;--w:#fffdf9}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:76px;scroll-behavior:smooth}
+body{margin:0;background:var(--w);color:var(--k);font:17px/1.65 "Lato",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:600;line-height:1.1;margin:0;text-wrap:balance;color:var(--bu)}
+h2{font-size:clamp(32px,4vw,44px)}
+h3{font-size:22px}
+p{margin:0}
+a{color:inherit}
+img{max-width:100%;display:block}
+[hidden]{display:none!important}
+.band{padding:clamp(56px,8vw,104px) max(5vw,16px)}
+.in{max-width:1160px;margin:0 auto}
+.lead{color:var(--mute);max-width:56ch;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:10px 26px;border-radius:999px;border:1.5px solid var(--bu);background:transparent;color:var(--bu);font:700 15px "Lato",sans-serif;letter-spacing:.06em;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn:hover{background:var(--bu);color:var(--ch)}
+.btn.pri{background:var(--bu);color:var(--ch)}
+.btn.pri:hover{background:var(--m);border-color:var(--m)}
+.btn[aria-disabled=true]{opacity:.45;cursor:not-allowed}
+:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+nav{position:sticky;top:0;z-index:20;background:rgba(255,253,249,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav{max-width:1160px;margin:0 auto;padding:12px max(5vw,16px);display:flex;align-items:center;gap:26px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;margin-right:auto}
+.brand b{font-family:"Playfair Display",serif;font-weight:600;font-size:20px;letter-spacing:.08em;color:var(--bu)}
+.nav a.l{text-decoration:none;font-size:15px}
+.nav a.l:hover{color:var(--m)}
+@media(max-width:820px){.nav a.l{display:none}}
+.hero{background:var(--ch);display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);min-height:min(86svh,720px)}
+.hero .ph{background:url(img/swapnaja.jpg) center 20%/cover no-repeat;min-height:420px}
+.hero .txt{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:56px max(5vw,16px);gap:18px}
+.hero h1{font-size:clamp(46px,6.4vw,80px);letter-spacing:.06em;line-height:1}
+.hero .sub{font-weight:700;font-size:clamp(13px,1.4vw,16px);letter-spacing:.42em;padding-left:.42em}
+.tag{font-family:"Playfair Display",serif;font-style:italic;font-size:clamp(22px,2.4vw,28px);color:var(--m)}
+.rule{width:72px;height:1.5px;background:var(--g)}
+@media(max-width:760px){.hero{grid-template-columns:1fr;min-height:0}.hero .ph{min-height:380px;background-position:center 15%}}
+.offer{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:40px}
+.off{display:flex;flex-direction:column;gap:12px}
+.off img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:6px;background:var(--ch)}
+.off p{font-size:15px;color:var(--mute)}
+@media(max-width:1000px){.offer{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:620px){.offer{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.about{background:var(--bu);color:var(--ch)}
+.about h2{color:var(--ch)}
+.ab{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(28px,5vw,72px);align-items:center}
+.ab img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 25%;border-radius:6px}
+.ab .role{color:var(--g);font-weight:700;margin-top:8px}
+.ab p.t{margin-top:16px;max-width:62ch;color:#f3e6dc}
+.ab blockquote{margin:26px 0 0;font-family:"Playfair Display",serif;font-size:28px;color:var(--g)}
+@media(max-width:760px){.ab{grid-template-columns:1fr}.ab img{max-width:360px}}
+.cls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.cls:first-child{border-top:1px solid var(--line)}
+.cls .meta{font-size:15px;color:var(--mute)}
+.cls .meta b{color:var(--k)}
+.cls .right{grid-row:span 2;display:flex;align-items:center;gap:18px}
+.price{font-family:"Playfair Display",serif;font-size:24px;white-space:nowrap;color:var(--bu)}
+.price small{display:block;font:13px "Lato",sans-serif;color:var(--mute);text-align:right}
+@media(max-width:620px){.cls{grid-template-columns:1fr}.cls .right{grid-row:auto;justify-content:space-between;margin-top:8px}}
+.note{font-size:13px;color:var(--mute);margin-top:14px}
+.join{background:var(--ch)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+.kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 22px;margin-top:22px}
+.kv dt{font-weight:700}
+.kv dd{margin:0;overflow-wrap:anywhere}
+.f{display:flex;flex-direction:column;gap:4px;margin-bottom:12px}
+label{font-weight:700;font-size:14px}
+input,select,textarea{font:16px "Lato",sans-serif;padding:10px 12px;border-radius:6px;border:1px solid #d8c8b0;background:#fff;color:var(--k);width:100%;min-height:46px}
+.r2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+@media(max-width:520px){.r2{grid-template-columns:1fr}}
+.msg{font-size:14px;margin-top:10px;color:var(--m)}
+footer{background:var(--k);color:#d9cfc6;font-size:14px;padding:28px max(5vw,16px)}
+footer .in{display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between;align-items:center}
+footer i{font-family:"Playfair Display",serif;color:var(--g);font-size:17px}
+dialog{border:0;border-radius:14px;padding:0;width:min(540px,calc(100% - 24px));max-height:calc(100% - 24px);background:var(--w);color:var(--k)}
+dialog::backdrop{background:rgba(37,34,37,.6)}
+.dl{padding:26px}
+.dl h3{font-size:26px}
+.sum{background:var(--ch);border-radius:8px;padding:14px;margin:14px 0}
+.sum div{display:flex;justify-content:space-between;gap:12px}
+.sum .tot{font-weight:700;font-size:19px;border-top:1px solid var(--line);margin-top:8px;padding-top:8px}
+.chk{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px}
+.chk input{width:22px;height:22px;min-height:22px;flex:none;margin-top:2px}
+.act{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end;margin-top:12px}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="logo"></g></defs></svg>
+
+<nav><div class="nav">
+  <a class="brand" href="#top"><svg width="40" height="40" viewBox="-100 -100 200 200" aria-hidden="true"><use href="#logo"/></svg><b>NACH LE</b></a>
+  <a class="l" href="#offerings">Offerings</a><a class="l" href="#about">About</a><a class="l" href="#classes">Classes</a><a class="l" href="#contact">Contact</a>
+  <a class="btn pri" href="#classes">Join a class</a>
+</div></nav>
+
+<header class="hero" id="top">
+  <div class="ph" role="img" aria-label="Swapnaja Bhosle, founder of Nach Le Bollywood Studio"></div>
+  <div class="txt">
+    <svg width="132" height="132" viewBox="-100 -100 200 200" role="img" aria-label="Nach Le circle logo"><use href="#logo"/></svg>
+    <h1>NACH LE</h1>
+    <p class="sub">BOLLYWOOD STUDIO</p>
+    <div class="rule"></div>
+    <p class="tag">Dance. Connect. Be You.</p>
+    <a class="btn pri" href="#classes" style="margin-top:8px">Let's dance together</a>
+  </div>
+</header>
+
+<section class="band" id="offerings"><div class="in">
+  <h2>One Nach Le, many ways to dance</h2>
+  <p class="lead">Whether it's your first time on a dance floor or your return after years away, there's a place for you in the circle.</p>
+  <div class="offer">
+    <article class="off"><img src="img/bollywood.jpg" alt="Swapnaja dancing in a colourful dupatta and bangles"><h3>Bollywood</h3><p>Fun, energetic, unapologetically you.</p></article>
+    <article class="off"><img src="img/semi.jpg" alt="Swapnaja in a semi-classical pose"><h3>Semi-Classical</h3><p>Grace, expression and soul, rooted in Kathak.</p></article>
+    <article class="off"><img src="img/garba.jpg" alt="Swapnaja smiling at a festive evening event"><h3>Garba</h3><p>Tradition, rhythm and togetherness.</p></article>
+    <article class="off"><img src="img/wedding.jpg" alt="Portrait of Swapnaja"><h3>Wedding Choreography</h3><p>Your story, beautifully danced.</p></article>
+    <article class="off"><img src="img/workshops.jpg" alt="A group of dancers in Indian outfits after a performance"><h3>Workshops &amp; Events</h3><p>Learn, celebrate, belong.</p></article>
+  </div>
+</div></section>
+
+<section class="band about" id="about"><div class="in ab">
+  <img src="img/swapnaja.jpg" alt="Swapnaja Bhosle">
+  <div>
+    <h2>Meet Swapnaja Bhosle</h2>
+    <p class="role">Founder &amp; Choreographer</p>
+    <p class="t">For Swapnaja Bhosle, dance has always been more than movement — it is a way to express, connect, celebrate, and find confidence.</p>
+    <p class="t">A passionate dancer and choreographer with a love for Bollywood and Kathak, Swapnaja created Nach Le Bollywood Studio with a simple belief: everyone should have a place to dance, regardless of their experience level.</p>
+    <p class="t">Her workshops are intentionally welcoming and judgment-free. Whether someone is stepping onto a dance floor for the first time, returning to dance after years, or simply looking for a fun way to connect with others, Swapnaja wants them to leave feeling more confident than when they arrived.</p>
+    <p class="t">Based in Northwest Arkansas, she continues to grow Nach Le as a community where people come together through movement, culture, celebration, and joy.</p>
+    <blockquote>Dance. Connect. Be You.</blockquote>
+  </div>
+</div></section>
+
+<section class="band" id="classes"><div class="in">
+  <h2>Join a class</h2>
+  <p class="lead">Pick a class and pay securely online. Spring session runs 10 weeks from Monday, January 11.</p>
+  <div id="list" style="margin-top:32px"></div>
+  <p class="note">Sample classes, times and prices. Swapnaja's real schedule replaces these.</p>
+</div></section>
+
+<section class="band join" id="contact"><div class="in two">
+  <div>
+    <h2>Say hello</h2>
+    <p class="lead">Questions about classes, a wedding or an event? DM us on Instagram or WhatsApp, or send a note here.</p>
+    <dl class="kv">
+      <dt>Instagram</dt><dd>@nachle_bollywoodstudio</dd>
+      <dt>WhatsApp</dt><dd>(479) 555-0142</dd>
+      <dt>Email</dt><dd>hello@nachlebollywood.com</dd>
+      <dt>Studio</dt><dd>Bentonville, Northwest Arkansas</dd>
+    </dl>
+    <p class="note">WhatsApp number and email are placeholders.</p>
+  </div>
+  <form id="ask" novalidate>
+    <div class="r2"><div class="f"><label for="q-name">Name</label><input id="q-name" autocomplete="name"></div>
+    <div class="f"><label for="q-email">Email</label><input id="q-email" type="email" autocomplete="email"></div></div>
+    <div class="f"><label for="q-topic">About</label><select id="q-topic"><option>A class</option><option>Wedding choreography</option><option>Workshop or event</option><option>Something else</option></select></div>
+    <div class="f"><label for="q-msg">Message</label><textarea id="q-msg" rows="4"></textarea></div>
+    <button class="btn pri" type="submit">Send</button>
+    <p class="msg" id="q-out" role="status"></p>
+  </form>
+</div></section>
+
+<footer><div class="in"><i>More than dance. It's a feeling.</i><span>© <span id="yr"></span> Nach Le Bollywood Studio · Northwest Arkansas</span><span>Privacy · Terms · Refund policy</span></div></footer>
+
+<dialog id="dlg" aria-labelledby="d-title"><form class="dl" id="pay" method="dialog" novalidate>
+  <h3 id="d-title">Join</h3>
+  <p id="d-sub" class="note" style="margin-top:6px"></p>
+  <div class="r2" style="margin-top:14px"><div class="f"><label for="d-name">Student name</label><input id="d-name" autocomplete="off"></div>
+  <div class="f"><label for="d-age">Age</label><input id="d-age" type="number" min="3" max="99" inputmode="numeric"></div></div>
+  <div class="f" id="d-par-wrap"><label for="d-par">Parent or guardian (under 18)</label><input id="d-par" autocomplete="name"></div>
+  <div class="r2"><div class="f"><label for="d-email">Email for receipt</label><input id="d-email" type="email" autocomplete="email"></div>
+  <div class="f"><label for="d-phone">Phone</label><input id="d-phone" type="tel" autocomplete="tel"></div></div>
+  <div class="sum" id="d-sum"></div>
+  <label class="chk"><input type="checkbox" id="d-wv"> I agree to the studio's waiver, refund and photo policy.</label>
+  <p class="msg" id="d-msg" role="status"></p>
+  <div class="act"><button class="btn" value="cancel" type="submit" formnovalidate>Cancel</button><a class="btn pri" id="d-go" href="#" target="_blank" rel="noopener">Continue to payment</a></div>
+  <p class="note">Payment opens on a secure Stripe checkout page in a new tab.</p>
+</form></dialog>
+
+<script>
+{
+const C={bu:"#741F32",g:"#C6A15B",m:"#A51D5D"};
+let lg=`<circle r="52" fill="none" stroke="${C.bu}" stroke-width="9"/>`;
+for(let i=0;i<10;i++){const a=-Math.PI/2+i*Math.PI/5;lg+=`<circle cx="${(74*Math.cos(a)).toFixed(1)}" cy="${(74*Math.sin(a)).toFixed(1)}" r="13" fill="${i?C.g:C.m}"/>`}
+document.getElementById("logo").innerHTML=lg;
+
+const CLASSES=[
+ {id:"bk",name:"Bollywood Kids",style:"Bollywood",who:"Ages 6 to 11",when:"Saturdays, 10:00 AM",fee:180,n:10,kids:true,pay:""},
+ {id:"ba",name:"Bollywood Adults",style:"Bollywood",who:"Ages 18+, all levels",when:"Tuesdays, 7:00 PM",fee:170,n:10,pay:""},
+ {id:"sc",name:"Semi-Classical",style:"Semi-Classical",who:"Ages 12+",when:"Fridays, 6:30 PM",fee:190,n:10,pay:""},
+ {id:"ga",name:"Garba Nights",style:"Garba",who:"All ages, families welcome",when:"Sundays, 5:00 PM",fee:20,n:1,unit:"per night",pay:""},
+ {id:"ws",name:"Sangeet Crash Course",style:"Workshops & Events",who:"Adults, no experience needed",when:"Sat, Feb 13 · 2 to 5 PM",fee:45,n:1,unit:"workshop",pay:""}];
+const $=id=>document.getElementById(id);
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const usd=n=>"$"+Number(n).toLocaleString("en-US");
+$("list").innerHTML=CLASSES.map(c=>`<div class="cls"><h3>${esc(c.name)}</h3><div class="right"><div class="price">${usd(c.fee)}<small>${c.n>1?c.n+" classes":esc(c.unit)}</small></div><button type="button" class="btn pri" data-buy="${c.id}">Join</button></div><p class="meta"><b>${esc(c.style)}</b> · ${esc(c.who)} · ${esc(c.when)}</p></div>`).join("")+`<div class="cls"><h3>Wedding Choreography</h3><div class="right"><a class="btn" href="#contact" data-topic="Wedding choreography">Ask for a quote</a></div><p class="meta"><b>Private</b> · Couples, families and full sangeet nights</p></div>`;
+
+let cur=null;
+function refresh(){
+ const age=Number($("d-age").value);$("d-par-wrap").hidden=!((age&&age<18)||cur.kids);
+ $("d-sum").innerHTML=`<div><span>${esc(cur.name)}</span><span>${usd(cur.fee)}</span></div><div class="tot"><span>Total</span><span>${usd(cur.fee)}</span></div>`;
+ const ok=$("d-name").value.trim()&&/\S+@\S+\.\S+/.test($("d-email").value)&&$("d-wv").checked&&($("d-par-wrap").hidden||$("d-par").value.trim());
+ let href="";if(cur.pay){try{const u=new URL(cur.pay);u.searchParams.set("prefilled_email",$("d-email").value.trim());href=u.href}catch(e){}}
+ const go=$("d-go");go.textContent="Pay "+usd(cur.fee);go.setAttribute("aria-disabled",String(!ok||!href));go.href=ok&&href?href:"#";
+ $("d-msg").textContent=!ok?"Add the name, email and waiver to continue.":!href?"Template: the payment link for this class isn't connected yet.":"";
+}
+function open(id){cur=CLASSES.find(c=>c.id===id);if(!cur)return;$("d-title").textContent="Join "+cur.name;$("d-sub").textContent=cur.who+" · "+cur.when;refresh();$("dlg").showModal();$("d-name").focus()}
+document.addEventListener("click",e=>{
+ const b=e.target.closest("[data-buy]");if(b){open(b.dataset.buy);return}
+ const t=e.target.closest("[data-topic]");if(t)$("q-topic").value=t.dataset.topic;
+ if(e.target.id==="d-go"&&e.target.getAttribute("aria-disabled")==="true")e.preventDefault();
+});
+$("pay").addEventListener("input",refresh);$("pay").addEventListener("change",refresh);
+$("ask").addEventListener("submit",e=>{e.preventDefault();const ok=$("q-name").value.trim()&&/\S+@\S+\.\S+/.test($("q-email").value);$("q-out").textContent=ok?"Template: on the live site this goes to the studio's inbox. Nothing was sent.":"Add your name and email first."});
+$("yr").textContent=new Date().getFullYear();
+}
+</script>
+</body>
+</html>
