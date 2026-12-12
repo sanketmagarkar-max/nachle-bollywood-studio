@@ -3,13 +3,15 @@
 Static website for Nach Le Bollywood Studio (Bentonville, Northwest Arkansas).
 
 - `index.html`: the whole site (HTML, CSS and JavaScript in one file)
-- `img/`: photos
+- `flyers/`: workshop flyers shown in the carousel (list in `WORKSHOPS` in `index.html`)
+- `photos/`: photos
+- `video/`: student testimonial videos
 
 ## Still to fill in
-- Real class list, times and prices (the `CLASSES` list near the bottom of `index.html`)
-- A Stripe Payment Link for each class (the `pay` field of each class)
-- WhatsApp number, email and studio address
-- Full-size original photos
+- Add each new workshop flyer to `flyers/` and the `WORKSHOPS` list
+- Optional Stripe Payment Link per workshop (`pay` field); otherwise Book now opens WhatsApp
+- Studio email address
+
 
 ## Hosting
 Any static host works, such as Netlify, Cloudflare Pages or GitHub Pages. No build step is needed.
