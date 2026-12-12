@@ -137,7 +137,7 @@ footer i{font-family:"Playfair Display",serif;color:var(--g);font-size:17px}
 
 <section class="band ws" id="workshops"><div class="in">
   <div class="head">
-    <div><h2>Workshops</h2><p class="lead">Two hours, one song, a room full of new friends. See what's coming up, and everything we've danced so far.</p></div>
+    <div><h2>Workshops</h2><p class="lead">Two hours, one song, a room full of new friends. Past workshops on the left, upcoming ones on the right.</p></div>
     <div class="arrows"><button type="button" class="arr" id="prev" aria-label="Previous workshop">&#8592;</button><button type="button" class="arr" id="next" aria-label="Next workshop">&#8594;</button></div>
   </div>
   <div class="track" id="track" tabindex="0" aria-label="Workshop flyers"></div>
@@ -237,11 +237,11 @@ const now=new Date(),today=new Date(now.getFullYear(),now.getMonth(),now.getDate
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const $=id=>document.getElementById(id);
 const up=WORKSHOPS.filter(w=>pd(w.date)>=today).sort((a,b)=>a.date.localeCompare(b.date));
-const past=WORKSHOPS.filter(w=>pd(w.date)<today).sort((a,b)=>b.date.localeCompare(a.date));
+const past=WORKSHOPS.filter(w=>pd(w.date)<today).sort((a,b)=>a.date.localeCompare(b.date));
 const when=w=>{const d=pd(w.date);return `${WD[d.getDay()]}, ${MON[d.getMonth()]} ${d.getDate()}${d.getFullYear()!==today.getFullYear()?", "+d.getFullYear():""}`};
 const link=(w,isPast)=>w.pay&&!isPast?w.pay:`https://wa.me/${WA}?text=${encodeURIComponent(isPast?`Hi Swapnaja! I saw the ${w.title} workshop on your website. Please let me know when the next one like it is.`:`Hi Swapnaja! I'd like to book a spot for ${w.title} on ${when(w)}.`)}`;
-$("track").innerHTML=[...up.map(w=>[w,false]),...past.map(w=>[w,true])].map(([w,p])=>`<article class="fly"><div class="pic"><img src="flyers/${esc(w.id)}.jpg" alt="Flyer: ${esc(w.title)}, ${esc(when(w))}" loading="lazy"><span class="badge${p?" past":""}">${p?"Past workshop":"Upcoming"}</span></div><div class="row"><p class="meta"><b>${esc(w.title)}</b>${esc(when(w))} · ${esc(w.time)}${w.fee?" · "+esc(w.fee):""}</p><a class="btn ${p?"":"pri"}" href="${esc(link(w,p))}" target="_blank" rel="noopener">Book now</a></div></article>`).join("");
-const tr=$("track"),step=()=>{const c=tr.querySelector(".fly");return c?c.getBoundingClientRect().width+22:400};
+$("track").innerHTML=[...past.map(w=>[w,true]),...up.map(w=>[w,false])].map(([w,p])=>`<article class="fly"><div class="pic"><img src="flyers/${esc(w.id)}.jpg" alt="Flyer: ${esc(w.title)}, ${esc(when(w))}"><span class="badge${p?" past":""}">${p?"Past workshop":"Upcoming"}</span></div><div class="row"><p class="meta"><b>${esc(w.title)}</b>${esc(when(w))} · ${esc(w.time)}${w.fee?" · "+esc(w.fee):""}</p><a class="btn ${p?"":"pri"}" href="${esc(link(w,p))}" target="_blank" rel="noopener">Book now</a></div></article>`).join("");
+const tr=$("track");{const first=tr.querySelectorAll(".fly")[past.length];if(first&&past.length){const go=()=>{tr.scrollLeft=tr.scrollWidth};go();window.addEventListener("load",go)}}const step=()=>{const c=tr.querySelector(".fly");return c?c.getBoundingClientRect().width+22:400};
 $("prev").addEventListener("click",()=>tr.scrollBy({left:-step(),behavior:"smooth"}));
 $("next").addEventListener("click",()=>tr.scrollBy({left:step(),behavior:"smooth"}));
 tr.addEventListener("keydown",e=>{if(e.key==="ArrowRight"){e.preventDefault();tr.scrollBy({left:step(),behavior:"smooth"})}if(e.key==="ArrowLeft"){e.preventDefault();tr.scrollBy({left:-step(),behavior:"smooth"})}});
